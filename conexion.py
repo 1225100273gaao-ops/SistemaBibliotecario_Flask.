@@ -1,12 +1,17 @@
+import os
 import pyodbc
 
-SERVIDOR = 'BBCITA'
+SERVIDOR = os.environ.get('DB_SERVIDOR', 'localhost,1433')
 BASE_DATOS = 'Biblioteca_UTNG_'
+USUARIO = os.environ.get('DB_USUARIO', 'sa')
+CLAVE = os.environ.get('DB_CLAVE', '')
 
 
 def conectar():
-    texto = ('DRIVER={SQL Server};'
+    texto = ('DRIVER={ODBC Driver 18 for SQL Server};'
              'SERVER=' + SERVIDOR + ';'
              'DATABASE=' + BASE_DATOS + ';'
-             'Trusted_Connection=yes;')
+             'UID=' + USUARIO + ';'
+             'PWD=' + CLAVE + ';'
+             'TrustServerCertificate=yes;')
     return pyodbc.connect(texto)
